@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Showcase - Julerry</title>
+    
+  
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#41431B',
+                        'secondary': '#AEB784',
+                        'cream': '#E3DBBB',
+                    },
+                    backgroundImage: {
+                        'gradient-custom': 'linear-gradient(135deg, #E3DBBB 0%, #41431B 100%)',
+                        'gradient-button': 'linear-gradient(135deg, #AEB784 0%, #41431B 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Small custom styles for transitions that are easier this way -->
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        .transition-hover {
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #41431B;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+    </style>
+</head>
+<body class="bg-gradient-to-br from-cream to-primary  min-h-screen font-poppins">
+
+    <!-- Header -->
+    <header class="bg-white/95 shadow-md sticky top-0 z-50">
+        <nav class="flex  justify-between items-center px-5 py-4 max-w-[1400px] mx-auto">
+            <div class="logo">
+                <h2 class="text-primary font-bold text-2xl tracking-wide">Julerry</h2>
+            </div>
+            <ul class="flex flex-col md:flex-row list-none gap-8">
+                <li><a href="#home" class="no-underline text-gray-700 font-medium relative nav-link transition-hover hover:text-primary">Home</a></li>
+                <li><a href="#product" class="no-underline text-gray-700 font-medium relative nav-link transition-hover hover:text-primary">Product</a></li>
+                <li><a href="#similar" class="no-underline text-gray-700 font-medium relative nav-link transition-hover hover:text-primary">Similar Products</a></li>
+                <li><a href="#testimonials" class="no-underline text-gray-700 font-medium relative nav-link transition-hover hover:text-primary">Reviews</a></li>
+                <li><a href="#contact" class="no-underline text-gray-700 font-medium relative nav-link transition-hover hover:text-primary">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="product" class="px-5 py-16 max-w-[1400px] mx-auto">
+            <div class="flex gap-16 items-center bg-white p-12 rounded-2xl shadow-2xl">
+                <div class="flex-1">
+                    <img src="pexels-pixel-krd-10248763.jpg" alt="ring" 
+                         class="w-full h-auto rounded-2xl shadow-lg transition-hover hover:scale-105">
+                </div>
+                
+                <!-- Product Info -->
+                <div class="flex-1">
+                    <h1 class="text-4xl mb-4 text-gray-800 font-bold">Our Famous Rings</h1>
+                    <p class="text-3xl font-bold text-primary mb-4">20000 dz</p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Discover timeless elegance with our exquisite jewelry collection. Each piece is carefully crafted with premium materials and attention to detail, making it the perfect accessory for any occasion. From stunning rings and necklaces to delicate bracelets, our jewelry combines luxury with sophistication.
+                    </p>
+                    
+                 
+                    <div class="mb-8">
+                        <label for="model" class="block mb-2 font-semibold text-gray-600">Select Model:</label>
+                        <select id="model" name="model" 
+                                class="w-full p-3 border-2 border-gray-200 rounded-lg font-poppins cursor-pointer transition-hover hover:border-secondary focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/10">
+                            <option value="standard">diammond - 15000000 DZ</option>
+                            <option value="premium">gold - 250000 DZ</option>
+                            <option value="limited">silver - 35000 DZ</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Add to Cart Button -->
+                    <button class="w-full bg-gradient-button text-white border-none py-4 px-8 text-lg font-semibold rounded-full cursor-pointer transition-hover hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(1,51,31,0.369)]">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Similar Products Section -->
+        <section id="similar" class="px-5 py-16 bg-gray-50">
+            <h2 class="text-center text-3xl mb-12 text-gray-800 font-bold">Similar Products You Might Like</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1400px] mx-auto">
+                <!-- Product Card 1 -->
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg transition-hover hover:-translate-y-2.5 hover:shadow-2xl">
+                    <img src="pexels-kenzero14-21928764.jpg" alt="goldden ring" 
+                         class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl mb-2 text-gray-800">Gold Ring</h3>
+                    <p class="text-lg font-semibold text-secondary mb-4">2000dz</p>
+                    <button class="bg-transparent text-secondary border-2 border-secondary py-2 px-6 rounded-full font-semibold cursor-pointer transition-hover hover:bg-secondary hover:text-white">
+                        View Details
+                    </button>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg transition-hover hover:-translate-y-2.5 hover:shadow-2xl">
+                    <img src="pexels-dulho-prado-300285653-14934582.jpg" alt="Ring" 
+                         class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl mb-2 text-gray-800">Lalyions</h3>
+                    <p class="text-lg font-semibold text-secondary mb-4">14900 dz</p>
+                    <button class="bg-transparent text-secondary border-2 border-secondary py-2 px-6 rounded-full font-semibold cursor-pointer transition-hover hover:bg-secondary hover:text-white">
+                        View Details
+                    </button>
+                </div>
+                
+                <!-- Product Card 3 -->
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg transition-hover hover:-translate-y-2.5 hover:shadow-2xl">
+                    <img src="pexels-kenzero14-21928764.jpg" alt="golden ring" 
+                         class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl mb-2 text-gray-800">Golden Rings</h3>
+                    <p class="text-lg font-semibold text-secondary mb-4">59999 dz</p>
+                    <button class="bg-transparent text-secondary border-2 border-secondary py-2 px-6 rounded-full font-semibold cursor-pointer transition-hover hover:bg-secondary hover:text-white">
+                        View Details
+                    </button>
+                </div>
+                
+                <!-- Product Card 4 -->
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg transition-hover hover:-translate-y-2.5 hover:shadow-2xl">
+                    <img src="pexels-ron-lach-9145359.jpg" alt="silver" 
+                         class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl mb-2 text-gray-800">Silver Rings</h3>
+                    <p class="text-lg font-semibold text-secondary mb-4">12799 dz</p>
+                    <button class="bg-transparent text-secondary border-2 border-secondary py-2 px-6 rounded-full font-semibold cursor-pointer transition-hover hover:bg-secondary hover:text-white">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="px-5 py-16 bg-white">
+            <h2 class="text-center text-3xl mb-12 text-gray-800 font-bold">Customer Reviews</h2>
+            <div class="flex flex-col lg:flex-row gap-8 max-w-[1400px] mx-auto">
+                <!-- Review Card 1 -->
+                <div class="flex-1 bg-gray-50 p-8 rounded-xl shadow-sm transition-hover hover:-translate-y-1.5">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-gray-800 text-lg">Rim Ailane</span>
+                        <span class="text-gray-400 text-sm">2 hours ago</span>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-4 italic">"Amazing product!i always finf here what i need ."</p>
+                    <div class="flex gap-4 border-t border-gray-200 pt-4">
+                        <span class="cursor-pointer px-2 py-1 rounded transition-hover hover:bg-green-100/10 hover:text-green-600">
+                            <i class="fa-solid fa-thumbs-up mr-1"></i> 12
+                        </span>
+                        <span class="cursor-pointer px-2 py-1 rounded transition-hover hover:bg-red-100/10 hover:text-red-600">
+                            <i class="fa-solid fa-thumbs-down mr-1"></i> 2
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Review Card 2 -->
+                <div class="flex-1 bg-gray-50 p-8 rounded-xl shadow-sm transition-hover hover:-translate-y-1.5">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-gray-800 text-lg">Romilly</span>
+                        <span class="text-gray-400 text-sm">1 day ago</span>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-4 italic">"Great value for money. The quality is excellent and the delivery was fast."</p>
+                    <div class="flex gap-4 border-t border-gray-200 pt-4">
+                        <span class="cursor-pointer px-2 py-1 rounded transition-hover hover:bg-green-100/10 hover:text-green-600">
+                            <i class="fa-solid fa-thumbs-up mr-1"></i> 8
+                        </span>
+                        <span class="cursor-pointer px-2 py-1 rounded transition-hover hover:bg-red-100/10 hover:text-red-600">
+                            <i class="fa-solid fa-thumbs-down mr-1"></i> 0
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Review Card 3 -->
+                <div class="flex-1 bg-gray-50 p-8 rounded-xl shadow-sm transition-hover hover:-translate-y-1.5">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-gray-800 text-lg">Maya benamor</span>
+                        <span class="text-gray-400 text-sm">3 days ago</span>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-4 italic">"The product is beautiful and the craftsmanship is outstanding. Highly recommended!"</p>
+                    <div class="flex gap-4 border-t border-gray-200 pt-4">
+                        <span class="cursor-pointer px-2 py-1 rounded transition-hover hover:bg-green-100/10 hover:text-green-600">
+                            <i class="fa-solid fa-thumbs-up mr-1"></i> 15
+                        </span>
+                        <span class="cursor-pointer px-2 py-1 rounded transition-hover hover:bg-red-100/10 hover:text-red-600">
+                            <i class="fa-solid fa-thumbs-down mr-1"></i> 1
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="px-5 py-16 bg-gradient-to-br from-secondary to-primary">
+            <h2 class="text-center text-3xl mb-12 text-white font-bold">Contact Us</h2>
+            <form class="max-w-[800px] mx-auto bg-white p-12 rounded-2xl shadow-2xl">
+                <div class="flex flex-col md:flex-row gap-4 mb-4">
+                    <div class="flex-1">
+                        <label for="fullname" class="block mb-2 font-semibold text-gray-600">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name"
+                               class="w-full p-3 border-2 border-gray-200 rounded-lg font-poppins transition-hover hover:border-gray-400 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10">
+                    </div>
+                    <div class="flex-1">
+                        <label for="email" class="block mb-2 font-semibold text-gray-600">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email"
+                               class="w-full p-3 border-2 border-gray-200 rounded-lg font-poppins transition-hover hover:border-gray-400 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <div class="w-full">
+                        <label for="message" class="block mb-2 font-semibold text-gray-600">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Enter your message"
+                                  class="w-full p-3 border-2 border-gray-200 rounded-lg font-poppins transition-hover hover:border-gray-400 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10"></textarea>
+                    </div>
+                </div>
+                <button type="submit" 
+                        class="w-full bg-gradient-button text-white border-none py-4 px-8 text-lg font-semibold rounded-full cursor-pointer transition-hover hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(102,126,234,0.3)] mt-4">
+                    Send Message
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
